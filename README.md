@@ -8,6 +8,15 @@ decision.
 
 > Staff and patients are fictional, and response actions are only suggested, never carried out.
 
+![An account takeover alert, showing why it was flagged, what happened, and the reviewer's decision form](screenshots/alert.png)
+
+<details>
+<summary>The alerts list</summary>
+
+![Alerts ranked by risk score](screenshots/alerts.png)
+
+</details>
+
 ## What it detects
 
 | Threat | Example |
