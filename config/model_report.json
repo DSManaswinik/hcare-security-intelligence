@@ -1,0 +1,206 @@
+{
+  "cert": {
+    "dataset": "CERT Insider Threat Test Dataset r4.2",
+    "source": "https://doi.org/10.1184/R1/12841247.v1",
+    "evaluated_on": "2026-12-27",
+    "people": 994,
+    "person_days": 298704,
+    "malicious_days": 322,
+    "false_alert_budget": 0.001,
+    "results": {
+      "Trained model": {
+        "roc_auc": 0.9901125380109062,
+        "average_precision": 0.7525707151199553,
+        "days_flagged": 659,
+        "days_flagged_correct": 281,
+        "day_precision": 0.4264036418816389,
+        "day_recall": 0.8726708074534162,
+        "insiders_caught": 67,
+        "insiders_total": 72,
+        "normal_people_flagged": 89,
+        "normal_people_total": 922,
+        "by_scenario": {
+          "1": {
+            "caught": 29,
+            "total": 30
+          },
+          "2": {
+            "caught": 29,
+            "total": 30
+          },
+          "3": {
+            "caught": 9,
+            "total": 12
+          }
+        }
+      },
+      "Isolation Forest": {
+        "roc_auc": 0.9584258179862065,
+        "average_precision": 0.021732189936082322,
+        "days_flagged": 917,
+        "days_flagged_correct": 19,
+        "day_precision": 0.020719738276990186,
+        "day_recall": 0.059006211180124224,
+        "insiders_caught": 13,
+        "insiders_total": 72,
+        "normal_people_flagged": 27,
+        "normal_people_total": 922,
+        "by_scenario": {
+          "1": {
+            "caught": 12,
+            "total": 30
+          },
+          "2": {
+            "caught": 0,
+            "total": 30
+          },
+          "3": {
+            "caught": 1,
+            "total": 12
+          }
+        }
+      },
+      "Simple rule": {
+        "roc_auc": 0.9197825885039359,
+        "average_precision": 0.016437254623235715,
+        "days_flagged": 709,
+        "days_flagged_correct": 7,
+        "day_precision": 0.009873060648801129,
+        "day_recall": 0.021739130434782608,
+        "insiders_caught": 7,
+        "insiders_total": 72,
+        "normal_people_flagged": 31,
+        "normal_people_total": 922,
+        "by_scenario": {
+          "1": {
+            "caught": 7,
+            "total": 30
+          },
+          "2": {
+            "caught": 0,
+            "total": 30
+          },
+          "3": {
+            "caught": 0,
+            "total": 12
+          }
+        }
+      }
+    }
+  },
+  "hospital": {
+    "normal_months": 400,
+    "false_alarms": 3,
+    "ml_flagged_normal": 6,
+    "attacks": [
+      {
+        "threat": "ACCOUNT_TAKEOVER",
+        "strength": "subtle",
+        "cases": 40,
+        "detected": 40,
+        "correct_label": 39,
+        "median_risk": 57.0,
+        "ml_flagged": 40
+      },
+      {
+        "threat": "ACCOUNT_TAKEOVER",
+        "strength": "clear",
+        "cases": 40,
+        "detected": 40,
+        "correct_label": 40,
+        "median_risk": 87.0,
+        "ml_flagged": 40
+      },
+      {
+        "threat": "ACCOUNT_TAKEOVER",
+        "strength": "blatant",
+        "cases": 40,
+        "detected": 40,
+        "correct_label": 40,
+        "median_risk": 95.0,
+        "ml_flagged": 40
+      },
+      {
+        "threat": "INSIDER_THREAT",
+        "strength": "subtle",
+        "cases": 40,
+        "detected": 32,
+        "correct_label": 32,
+        "median_risk": 47.0,
+        "ml_flagged": 37
+      },
+      {
+        "threat": "INSIDER_THREAT",
+        "strength": "clear",
+        "cases": 40,
+        "detected": 40,
+        "correct_label": 40,
+        "median_risk": 93.0,
+        "ml_flagged": 40
+      },
+      {
+        "threat": "INSIDER_THREAT",
+        "strength": "blatant",
+        "cases": 40,
+        "detected": 40,
+        "correct_label": 40,
+        "median_risk": 93.0,
+        "ml_flagged": 40
+      },
+      {
+        "threat": "ABNORMAL_PATIENT_ACCESS",
+        "strength": "subtle",
+        "cases": 40,
+        "detected": 9,
+        "correct_label": 9,
+        "median_risk": 52.0,
+        "ml_flagged": 6
+      },
+      {
+        "threat": "ABNORMAL_PATIENT_ACCESS",
+        "strength": "clear",
+        "cases": 40,
+        "detected": 40,
+        "correct_label": 40,
+        "median_risk": 77.0,
+        "ml_flagged": 14
+      },
+      {
+        "threat": "ABNORMAL_PATIENT_ACCESS",
+        "strength": "blatant",
+        "cases": 40,
+        "detected": 40,
+        "correct_label": 39,
+        "median_risk": 77.0,
+        "ml_flagged": 10
+      },
+      {
+        "threat": "SLOW_DATA_EXFILTRATION",
+        "strength": "subtle",
+        "cases": 40,
+        "detected": 33,
+        "correct_label": 33,
+        "median_risk": 69.0,
+        "ml_flagged": 3
+      },
+      {
+        "threat": "SLOW_DATA_EXFILTRATION",
+        "strength": "clear",
+        "cases": 40,
+        "detected": 40,
+        "correct_label": 40,
+        "median_risk": 69.0,
+        "ml_flagged": 3
+      },
+      {
+        "threat": "SLOW_DATA_EXFILTRATION",
+        "strength": "blatant",
+        "cases": 40,
+        "detected": 40,
+        "correct_label": 40,
+        "median_risk": 69.0,
+        "ml_flagged": 3
+      }
+    ]
+  }
+}

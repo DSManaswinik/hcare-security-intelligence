@@ -1,0 +1,1 @@
+"""FastAPI security router package."""

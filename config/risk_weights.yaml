@@ -1,0 +1,70 @@
+# Risk scoring weights (0-100). Change values here and restart the backend.
+#
+# These were chosen by judgement for a demo. They are not a healthcare security standard
+# and need calibrating against real incidents before any production use.
+#
+# score = severity base + the parts below, compressed above `compression_knee`
+#         so that serious alerts can still be ranked against each other.
+
+severity_base_scores:
+  INFO: 0
+  LOW: 10
+  MEDIUM: 30
+  HIGH: 50
+  CRITICAL: 65
+
+# Most points each input can add
+points:
+  evidence: 12
+  confidence: 12
+  behavior_deviation: 5
+  correlation: 5
+  anomaly: 5              # ML score, advisory only
+  additional_threat: 1    # per extra detector that also fired
+
+compression_knee: 80
+
+# How strong each piece of evidence is. A total of `evidence_full_strength` earns all evidence points.
+evidence_full_strength: 40
+default_evidence_weight: 5
+evidence_weights:
+  new_device: 8
+  new_location: 8
+  unusual_login_time: 6
+  multiple_failed_logins: 7
+  mfa_failure: 7
+  sensitive_patient_access: 10
+  large_download: 10
+  bulk_record_access: 10
+  bulk_patient_access: 9
+  unrelated_patient_access: 9
+  high_volume_access: 6
+  high_records_deviation: 10
+  slow_cumulative_exfiltration: 12
+  repeated_small_downloads: 6
+  records_fast_exfiltration: 9
+  bytes_fast_exfiltration: 10
+  high_bytes_per_session: 6
+  after_hours_access: 5
+  rapid_sequential_access: 7
+  high_byte_transfer: 8
+  after_hours_usb: 10
+  usb_model_match: 10
+
+data_sensitivity_points:
+  unassigned_patients: 6
+  bulk_data: 3
+
+# Misuse of a more powerful account does more damage
+privilege_points:
+  1: -3    # Receptionist
+  2: -1    # Nurse
+  3: 0     # Doctor
+  4: 3     # Department head
+  5: 5     # Admin
+
+risk_levels:
+  LOW_max: 35
+  MEDIUM_max: 59
+  HIGH_max: 79
+  CRITICAL_min: 80
